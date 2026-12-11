@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phago: Mikrop Avcısı – İndir</title>
+<meta name="description" content="Phago: Gabbo the macrophage vs. the germs. Free on Google Play.">
+<meta property="og:title" content="Phago – Gabbo'yu indir">
+<meta property="og:description" content="Obur makrofaj Gabbo ile mikropları yut. Google Play'de ücretsiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦠%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#fbe3dc; --ink:#2a2140; --accent:#6b4bd8; --soft:#ffffff; --muted:#6d6380; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:radial-gradient(circle at 30% 20%, #ffeee8, var(--bg) 60%); color:var(--ink);
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px; }
+  main { width:100%; max-width:380px; text-align:center; }
+  svg.gabbo { width:120px; height:120px; display:block; margin:0 auto 12px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:.5px; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:15px; }
+  .card { background:var(--soft); border-radius:18px; padding:20px; box-shadow:0 6px 24px rgba(80,40,120,.12); }
+  .card p { margin:0 0 16px; font-size:16px; line-height:1.45; }
+  .btn { display:block; width:100%; padding:14px 16px; border-radius:12px; text-decoration:none;
+         font-weight:700; font-size:16px; margin-top:10px; }
+  .primary { background:var(--accent); color:#fff; }
+  .secondary { background:#f1ecff; color:var(--accent); }
+  .hide { display:none; }
+  small { display:block; margin-top:18px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="gabbo" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="56" fill="#e9defc"/>
+    <path d="M60 18c20 0 40 14 40 36s-12 46-40 46S18 84 20 58 40 18 60 18z" fill="#fff" stroke="#3a2d5c" stroke-width="5"/>
+    <circle cx="47" cy="56" r="10" fill="#fff" stroke="#3a2d5c" stroke-width="4"/>
+    <circle cx="73" cy="56" r="10" fill="#fff" stroke="#3a2d5c" stroke-width="4"/>
+    <circle cx="49" cy="58" r="5" fill="#2a2140"/><circle cx="75" cy="58" r="5" fill="#2a2140"/>
+    <ellipse cx="60" cy="80" rx="9" ry="7" fill="#3a2d5c"/><ellipse cx="60" cy="83" rx="5" ry="3" fill="#ff8fa3"/>
+    <circle cx="36" cy="70" r="4" fill="#ffc2cf"/><circle cx="84" cy="70" r="4" fill="#ffc2cf"/>
+  </svg>
+  <h1>Phago</h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="card">
+    <div id="android" class="hide">
+      <p id="a-msg"></p>
+      <a class="btn primary" id="a-btn" href="#"></a>
+    </div>
+    <div id="ios" class="hide">
+      <p id="i-msg"></p>
+      <a class="btn primary" id="i-ig" href="https://www.instagram.com/phagogame/"></a>
+      <a class="btn secondary" id="i-yt" href="https://www.youtube.com/channel/UC_YcQCG1ppUyGdj2vPGcRSQ"></a>
+    </div>
+    <div id="desktop" class="hide">
+      <p id="d-msg"></p>
+      <a class="btn primary" id="d-btn" href="#"></a>
+      <a class="btn secondary" id="d-ig" href="https://www.instagram.com/phagogame/"></a>
+    </div>
+  </div>
+  <small id="foot"></small>
+</main>
+
+<script>
+(function () {
+  var PKG = "com.phagogames.mikropavcisi";
+  var T = {
+    tr: { sub:"Mikrop Avcısı · Gabbo seni bekliyor",
+          a:"Google Play açılıyor… Açılmazsa düğmeye dokun.", ab:"Google Play'den indir",
+          i:"Phago şu an yalnız Android'de. iPhone sürümü yakında geliyor! Çıktığında ilk duyuranız biz olalım:",
+          ig:"Instagram'da takip et", yt:"YouTube'da izle",
+          d:"Phago Android telefonlar için. Google Play sayfasından telefonuna gönderebilirsin.", db:"Google Play'de aç",
+          foot:"Reklam yok · Veri toplanmaz · İnternetsiz oynanır" },
+    en: { sub:"Germ Hunter · Gabbo is waiting",
+          a:"Opening Google Play… Tap the button if it doesn't open.", ab:"Get it on Google Play",
+          i:"Phago is Android-only for now. The iPhone version is coming soon! Follow us to hear first:",
+          ig:"Follow on Instagram", yt:"Watch on YouTube",
+          d:"Phago is for Android phones. Send it to your phone from the Google Play page.", db:"Open in Google Play",
+          foot:"No ads · No data collected · Plays offline" },
+    bg: { sub:"Ловец на микроби · Gabbo те чака",
+          a:"Отваряме Google Play… Ако не се отвори, докосни бутона.", ab:"Изтегли от Google Play",
+          i:"Засега Phago е само за Android. Версията за iPhone идва скоро! Последвай ни, за да научиш първи:",
+          ig:"Последвай в Instagram", yt:"Гледай в YouTube",
+          d:"Phago е за телефони с Android. Изпрати го на телефона си от страницата в Google Play.", db:"Отвори в Google Play",
+          foot:"Без реклами · Без събиране на данни · Играе се офлайн" }
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var L = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  var hl = lang || "en";
+  var web = "https://play.google.com/store/apps/details?id=" + PKG + "&hl=" + hl;
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function $(id) { return document.getElementById(id); }
+  $("sub").textContent = L.sub; $("foot").textContent = L.foot;
+
+  if (isAndroid) {
+    $("android").className = "";
+    $("a-msg").textContent = L.a; $("a-btn").textContent = L.ab;
+    // intent:// opens the Play Store app even inside Instagram/TikTok browsers; falls back to the web page
+    var intent = "intent://details?id=" + PKG + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+    $("a-btn").href = intent;
+    setTimeout(function () { location.href = intent; }, 300);
+  } else if (isIOS) {
+    $("ios").className = "";
+    $("i-msg").textContent = L.i; $("i-ig").textContent = L.ig; $("i-yt").textContent = L.yt;
+  } else {
+    $("desktop").className = "";
+    $("d-msg").textContent = L.d; $("d-btn").textContent = L.db; $("d-btn").href = web; $("d-ig").textContent = L.ig;
+  }
+})();
+</script>
+</body>
+</html>
